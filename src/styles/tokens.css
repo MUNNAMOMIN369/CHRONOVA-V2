@@ -1,0 +1,163 @@
+/* One variable file covers every weight and width in the interface. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: black, then graphite, then glass over both. */
+  --bg: #0b0b0d;
+  --bg-glow: rgb(255 255 255 / 0.05);
+  --glass: rgb(255 255 255 / 0.042);
+  --glass-strong: rgb(255 255 255 / 0.078);
+  --solid: #17171a;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --edge: rgb(255 255 255 / 0.06);
+  --shade: 0 24px 48px -28px rgb(0 0 0 / 0.75);
+  --shade-high: 0 40px 90px -30px rgb(0 0 0 / 0.85);
+
+  /* Text */
+  --ink: #f5f5f6;
+  --ink-soft: #b7b8be;
+  --ink-mute: #8d8e96;
+
+  /* Set from the chosen accent; these are the orange defaults. */
+  --accent: #ff7a1a;
+  --accent-text: #ff8d3f;
+  --accent-on: #1c0c00;
+  --second: var(--accent);
+  --glow: 1;
+
+  --danger: #ff7468;
+  --good: #6fe0ae;
+  --track: rgb(255 255 255 / 0.1);
+
+  /* Dial */
+  --dial-hi: #26262a;
+  --dial-mid: #18181b;
+  --dial-lo: #0d0d0f;
+  --dial-rim: rgb(0 0 0 / 0.75);
+  --dial-ink: #f1f1f3;
+  --dial-ink-soft: #92939b;
+  --marker-lit: #ffffff;
+  --marker-shade: #7d7e86;
+  --lume: #f4efdf;
+  --window: #0a0a0b;
+  --window-line: rgb(255 255 255 / 0.16);
+  --sheen: 255 255 255;
+  --sheen-strength: 0.085;
+  --bezel: conic-gradient(
+    from 8deg,
+    #46464c,
+    #1d1d20 11%,
+    #2f2f34 21%,
+    #131315 35%,
+    #29292d 49%,
+    #4a4a51 60%,
+    #19191c 73%,
+    #333339 87%,
+    #46464c
+  );
+  --bezel-edge: rgb(255 255 255 / 0.13);
+  --hand-shadow: 0.5;
+
+  /* The two halves of a 24 hour ring. */
+  --day: #dcdde2;
+  --day-ink: #17181b;
+  --night: #08080a;
+  --night-ink: #b9bac1;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #e9ebee;
+  --bg-glow: rgb(255 255 255 / 0.85);
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.92);
+  --solid: #f8f9fa;
+  --line: rgb(16 20 28 / 0.09);
+  --line-strong: rgb(16 20 28 / 0.22);
+  --edge: rgb(255 255 255 / 0.9);
+  --shade: 0 22px 44px -28px rgb(24 32 48 / 0.35);
+  --shade-high: 0 40px 90px -30px rgb(24 32 48 / 0.45);
+
+  --ink: #15171a;
+  --ink-soft: #474b52;
+  --ink-mute: #5c6169;
+
+  --accent: #e4590a;
+  --accent-text: #ad4000;
+  --accent-on: #1c0c00;
+  --glow: 0.35;
+
+  --danger: #b3261b;
+  --good: #07603d;
+  --track: rgb(16 20 28 / 0.1);
+
+  --dial-hi: #ffffff;
+  --dial-mid: #f5f6f8;
+  --dial-lo: #dfe2e6;
+  --dial-rim: rgb(40 50 70 / 0.24);
+  --dial-ink: #1a1c20;
+  --dial-ink-soft: #696e77;
+  --marker-lit: #6d727b;
+  --marker-shade: #131518;
+  --lume: #ffffff;
+  --window: #ffffff;
+  --window-line: rgb(16 20 28 / 0.22);
+  --sheen: 255 255 255;
+  --sheen-strength: 0.8;
+  --bezel: conic-gradient(
+    from 8deg,
+    #ffffff,
+    #c5c9cf 11%,
+    #f1f2f4 21%,
+    #aeb3bb 35%,
+    #dde0e4 49%,
+    #ffffff 60%,
+    #b9bdc5 73%,
+    #eceef0 87%,
+    #ffffff
+  );
+  --bezel-edge: rgb(255 255 255 / 0.9);
+  --hand-shadow: 0.24;
+
+  --day: #ffffff;
+  --day-ink: #1b1d21;
+  --night: #2b2f37;
+  --night-ink: #e6e8ec;
+}
+
+@theme inline {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-bg: var(--bg);
+  --color-solid: var(--solid);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-on: var(--accent-on);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --color-track: var(--track);
+
+  --radius-card: 1.75rem;
+  --radius-control: 0.875rem;
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,191 @@
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* A single soft light from the upper left, the same one that falls on the dial. */
+    background:
+      radial-gradient(70rem 48rem at 30% -14rem, var(--bg-glow), transparent 70%) no-repeat,
+      var(--bg);
+  }
+
+  button,
+  [role="button"],
+  summary,
+  select,
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 40%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* Glass card: a lit top edge, a hairline border and a soft shadow underneath. */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 var(--edge),
+    var(--shade);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+/* Readouts: Archivo at its widest and lightest, with figures that never shift. */
+@utility digits {
+  font-stretch: 125%;
+  font-weight: 260;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sits the colon at the middle of the figures instead of on the baseline. */
+.colon {
+  display: inline-block;
+  transform: translateY(-0.075em);
+}
+
+.digit {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .digit {
+    animation: digit-in 260ms var(--ease-settle);
+  }
+}
+
+@keyframes digit-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(0.14em);
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* The in-app setting can ask for less motion than the operating system does. */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ------------------------------------------------------- form controls */
+
+.range {
+  --fill: 50%;
+  appearance: none;
+  width: 100%;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+.range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+.range:focus-visible {
+  outline-offset: 0;
+  border-radius: 999px;
+}
+
+/* The middle of a slider whose zero is in the centre. */
+.range-centered::-webkit-slider-runnable-track {
+  background: var(--track);
+}
+
+.range-centered::-moz-range-progress {
+  background: transparent;
+}
+
+input[type="number"].plain-number {
+  appearance: textfield;
+}
+
+input[type="number"].plain-number::-webkit-inner-spin-button,
+input[type="number"].plain-number::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}

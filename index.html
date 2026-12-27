@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Chronova: Every Second, Perfectly Managed</title>
+    <meta
+      name="description"
+      content="A precise, beautiful clock with alarms, timers, a stopwatch, world time and focus sessions in one place."
+    />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Chronova" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23131316'/%3E%3Ccircle cx='32' cy='32' r='18.5' fill='none' stroke='%23f5f5f6' stroke-width='4.5'/%3E%3Cpath d='M26.5 41.5 45 13.5' stroke='%23ff7a1a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      html {
+        background: #0b0b0d;
+      }
+      html[data-theme="light"] {
+        background: #e9ebee;
+      }
+    </style>
+    <script>
+      // Apply the saved theme before first paint, so light mode never flashes dark.
+      try {
+        var saved = JSON.parse(localStorage.getItem("chronova:settings") || "{}").state || {};
+        var light =
+          saved.theme === "light" ||
+          (saved.theme === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+        if (light) document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Chronova needs JavaScript to keep time.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

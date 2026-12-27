@@ -1,0 +1,197 @@
+/*
+ * The dial is a stack of layers sharing one 1000-unit coordinate system:
+ * bezel, plate, sunray, print, trail, hands, crystal. Only the hands and the
+ * trail move, and they only rotate, so a frame costs a composite, not a paint.
+ */
+.dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 50%;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dial > *,
+.dial-stack > * {
+  position: absolute;
+}
+
+.dial-bezel {
+  inset: 0;
+  border-radius: 50%;
+  background: var(--bezel);
+  box-shadow:
+    inset 0 0 0 0.12cqi var(--bezel-edge),
+    0 0.5cqi 1.2cqi rgb(0 0 0 / 0.35),
+    0 4cqi 8cqi -2.4cqi rgb(0 0 0 / 0.6);
+}
+
+.dial-plate {
+  inset: 5.2%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 26%,
+    var(--dial-hi),
+    var(--dial-mid) 44%,
+    var(--dial-lo) 100%
+  );
+  box-shadow:
+    0 0 0 0.35cqi var(--dial-lo),
+    0 0 0 0.5cqi var(--bezel-edge),
+    inset 0 1.1cqi 2.6cqi var(--dial-rim),
+    inset 0 0 0.5cqi var(--dial-rim);
+  /* Rotated layers have square corners that would otherwise widen the page. */
+  overflow: hidden;
+}
+
+/* Brushed metal catches light in two opposite wedges that turn with the viewer. */
+.dial-sunray {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    rgb(var(--sheen) / var(--sheen-strength)),
+    transparent 15%,
+    transparent 36%,
+    rgb(var(--sheen) / calc(var(--sheen-strength) * 0.6)) 50%,
+    transparent 64%,
+    transparent 85%,
+    rgb(var(--sheen) / var(--sheen-strength))
+  );
+  mask-image: radial-gradient(closest-side, transparent 6%, #000 60%);
+}
+
+.dial-print {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dial-print text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The active second. A gradient turns behind a mask shaped like the minute
+ * track, so each mark lights as the hand passes it and then fades.
+ */
+.dial-trail {
+  --in: 93.2%;
+  --out: 97.4%;
+  inset: 5.2%;
+  border-radius: 50%;
+  overflow: hidden;
+  mask-image:
+    repeating-conic-gradient(from -0.55deg, #000 0 1.1deg, transparent 1.1deg 6deg),
+    radial-gradient(
+      closest-side,
+      transparent var(--in),
+      #000 calc(var(--in) + 0.2%) var(--out),
+      transparent calc(var(--out) + 0.2%)
+    );
+  mask-composite: intersect;
+}
+
+.dial-trail > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 80%, var(--second) 99.6%, transparent 99.8%);
+  will-change: transform;
+}
+
+.dial-hands {
+  inset: 0;
+  pointer-events: none;
+}
+
+.hand {
+  position: absolute;
+  top: 0;
+  left: 44%;
+  width: 12%;
+  height: 100%;
+  will-change: transform;
+}
+
+.hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The light does not turn with the hands, so shadows keep a fixed offset. */
+.dial-shadows {
+  position: absolute;
+  inset: 0;
+  transform: translate(0.55cqi, 0.95cqi);
+  opacity: var(--hand-shadow);
+}
+
+.dial-shadows .hand svg {
+  filter: brightness(0) blur(0.45cqi);
+}
+
+.dial-crystal {
+  inset: 5.2%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    90% 62% at 28% 6%,
+    rgb(255 255 255 / calc(0.02 + var(--sheen-strength) * 0.45)),
+    transparent 62%
+  );
+}
+
+/* Details drop out as the dial shrinks, the way they do on a smaller watch. */
+@container (max-width: 300px) {
+  .dial-brand,
+  .dial-fine {
+    display: none;
+  }
+}
+
+@container (max-width: 210px) {
+  .dial-detail,
+  .dial-track {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------- bezel interaction */
+
+.bezel-scale {
+  opacity: 0;
+  transition: opacity 240ms var(--ease-settle);
+}
+
+.bezel[data-engaged="true"] .bezel-scale,
+.bezel:hover .bezel-scale,
+.bezel:focus-visible .bezel-scale {
+  opacity: 1;
+}
+
+.bezel:focus-visible {
+  outline-offset: 5px;
+}
+
+.bezel-hit {
+  pointer-events: stroke;
+  cursor: grab;
+}
+
+.bezel[data-engaged="true"] .bezel-hit {
+  cursor: grabbing;
+}
+
+/* Fingers can still scroll past the ring; only the handle captures touch. */
+.bezel-grip {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
